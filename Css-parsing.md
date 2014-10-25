@@ -57,9 +57,76 @@ if (hasSelector) {
 
 There are also several extra methods to manipulate and traversing the css elements:
 
+## .is()
+
+Check whether the element matches with the provided conditions. The conditions are defined in an object with the following properties:
+
+* type: to test the element type (Rule, Declaration, Function, etc)
+* name: to test the element name (some elements like Rule or Selector has not name)
+* vendor: to test the element vendor prefix
+
+Usage example:
+
+```css
+body {
+    border-radius: 3px;
+    font-size: 1em;
+    border-color: rgba(2, 34, 255, 0.5);
+    border-radius: 4px;
+}
+```
+
+```js
+//Parse the code:
+var code = require('stylecow').parseFile('styles.css');
+
+//Get the first rule:
+var rule = code[0];
+
+//Check the declarations named "border-radius" in the rule
+rule.forEach(function (child) {
+   console.log(child.is({type: 'Declaration', name: 'border-radius'}));
+});
+
+/*
+true
+false
+false
+true
+*/
+```
+
+You can provide also arrays to search between various values or even a regular expression:
+```js
+//Check if the declarations are border-radius or font-size:
+rule.forEach(function (child) {
+   console.log(child.is({type: 'Declaration', name: ['border-radius', 'font-size']}));
+});
+
+/*
+true
+true
+false
+true
+*/
+
+//Check if the declarations starts by "border-"
+rule.forEach(function (child) {
+   console.log(child.is({type: 'Declaration', name: /^border-/'}));
+});
+
+/*
+true
+false
+true
+true
+*/
+
+```
+
 ## .search()
 
-Searches and returns elements from the css tree:
+Searches and returns elements from the css tree. The conditions are provided in the same way than `.is()`:
 
 ```css
 body {
@@ -86,7 +153,7 @@ code.search({type: 'Function', name: 'rgba'}).forEach(function (fn) {
 });
 ```
 
-The array returned by `search` is an instance of Collection, that provides the method `search`, `has`, `children` and `hasChild`, to allow chaining various searches:
+The array returned by `search` is an instance of Collection, that provides the method `search`, `searchFirst`, `has`, `children`, `childrenFirst` and `hasChild`, to allow chaining various searches:
 
 ```js
 //Search all rgba functions inside background-color:
@@ -165,8 +232,8 @@ body {
 //Parse the code:
 var code = require('stylecow').parseFile('styles.css');
 
-//Search the "color" declarations and returns the first
-var declaration = code.search({type: 'Declaration', name: 'color'}).pop();
+//Search the first "color" declaration
+var declaration = code.searchFirst({type: 'Declaration', name: 'color'});
 
 console.log(declaration.name); //color
 console.log(declaration.next().name); //font-size
@@ -174,5 +241,7 @@ console.log(declaration.next().name); //font-size
 
 ## .prev()
 
-Returns the previous sibling item.
+Returns the previous sibling item. If the item is the first, returns `undefined`.
+
+
 
