@@ -112,7 +112,7 @@ true
 
 //Check if the declarations starts by "border-"
 rule.forEach(function (child) {
-   console.log(child.is({type: 'Declaration', name: /^border-/'}));
+   console.log(child.is({type: 'Declaration', name: /^border-/}));
 });
 
 /*
