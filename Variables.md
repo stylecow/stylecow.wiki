@@ -77,7 +77,7 @@ div {
 
 ## Combine variables with nested rules 
 
-Use the nested rules to create or overwrite scoped variables.
+Use nested rules to create or overwrite variables in a scope.
 
 ```css
 /* Create a global variable */
