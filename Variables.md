@@ -87,7 +87,7 @@ Use the nested rules to create or overwrite scoped variables.
 
 
 .module1 {
-    /* Create the variable "size" inside .module1
+    /* Create the variable "size" inside .module1 */
     --size: 2em;
 
     /* Use the global and local variables in nested rules */
