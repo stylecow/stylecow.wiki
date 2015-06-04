@@ -151,7 +151,7 @@ And this is the css file where put all things together:
 
 ```css
 /* Import the variables */
-@import "vars.css"
+@import "vars.css";
 
 /* Import the css module inside .module-1 */
 .module-1 {
