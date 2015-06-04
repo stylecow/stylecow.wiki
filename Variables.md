@@ -124,7 +124,7 @@ The css result is:
 
 ## Combine variables with @import
 
-You can use the [import](https://github.com/stylecow/stylecow-plugin-import) plugin and combine with variables for a better organization. For example, to save all variables in a file imported by all your css, or to reuse a css code with different variables. Example:
+You can use the [import](https://github.com/stylecow/stylecow-plugin-import) plugin combined with variables for a better organization. For example, to save all variables in a file imported by all your css, or to reuse a css code with different variables. Example:
 
 This is our css file with variables:
 
