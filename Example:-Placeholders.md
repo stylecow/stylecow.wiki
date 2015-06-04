@@ -128,6 +128,43 @@ And the css result is the same:
 }
 ```
 
+## Placeholders with multiple extend
+
+Of course, you can combine multiple extend in the same rule:
+
+```css
+/* Here's a placeholder for buttons */
+%button {
+	display: inline-block;
+	padding: 0.5em 1em;
+}
+
+/* And here's a placeholder for big fonts */
+%big-font {
+	font-size: 2em;
+	font-weight: bold;
+}
+
+/* Use both to create a big button */
+.big-button {
+	@extend %button;
+	@extend %big-font;
+}
+```
+
+And the css result is:
+
+```css
+.big-button {
+	display: inline-block;
+	padding: 0.5em 1em;
+}
+.big-button {
+	font-size: 2em;
+	font-weight: bold;
+}
+``
+
 ## Placeholders extending other placeholders
 
 A rule with a placeholder can extend other placeholders. Example:
