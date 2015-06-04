@@ -1,1 +1,3 @@
-Welcome to the stylecow wiki!
+Usage examples:
+
+* [Placeholders](https://github.com/stylecow/stylecow/wiki/Placeholders)
