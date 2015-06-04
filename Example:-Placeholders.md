@@ -163,7 +163,7 @@ And the css result is:
 	font-size: 2em;
 	font-weight: bold;
 }
-``
+```
 
 ## Placeholders extending other placeholders
 
