@@ -25,6 +25,38 @@ module.exports = function (stylecow) {
 };
 ```
 
+And to execute it, you can add this module in your `stylecow.json` file:
+
+```json
+{
+    "files": [
+        {
+            "input": "styles.css",
+            "output": "styles.min.css",
+            "map": "styles.min.map"
+        }
+    ],
+    "support": {
+        "explorer": 8,
+        "firefox": 30,
+        "chrome": 35,
+        "safari": 5,
+        "opera": 22,
+        "android": 4,
+        "ios": 6
+    },
+    "plugins": [
+        "color",
+        "variables",
+        "nested-rules"
+    ],
+    "modules": [
+        "my-plugins/image-url",
+    ],
+    "code": "minify"
+}
+```
+
 ## Tasks filtering elements:
 
 The previous plugin works fine in most cases, but instead search for all "image-url" functions globally, is better to assign a "filter" to this tasks, so the task will be executed individually for each "image-url" found:
@@ -113,5 +145,50 @@ module.exports = function (stylecow) {
 };
 ```
 
-
 As you can see, no conflicts occurred. No matter the order of the tasks. When `no-red` function task is executed, the children of the functions are converted, so the `brand-color` is already replaced with the rgb value.
+
+## Define the browser support of the tasks.
+
+There are tasks that provides support of modern css to old browsers, for example, generating polyfills or adding vendor prefixes. It's a good idea to define the browsers and versions this task is executed to. This allows discard the task if the minimal browser requirements is upper.
+
+Let's say, for example, the `box-sizing` property. According with [caniuse, it need vendor prefix](http://caniuse.com/#feat=css3-boxsizing) for firefox <29, chrome < 10, safari < 5.1, ios < 5.1 and android < 4. We can create two tasks, one for `-moz-` vendor prefix and other for `-webkit-` and each task has its own browser support:
+
+```js
+module.exports = function (stylecow) {
+    
+    // -moz- vendor prefix
+    stylecow.addTask({
+        forBrowsersLowerThan: {
+            firefox: 29
+        },
+        filter: {
+            type: 'Declaration',
+            name: 'box-sizing',
+        },
+        fn: function (declaration) {
+            declaration.cloneBefore().setVendor('moz');
+        }
+    });
+
+    // -webkit- vendor prefix
+    stylecow.addTask({
+        forBrowsersLowerThan: {
+            chrome: 10,
+            safari: 5.1,
+            ios: 5.1,
+            android: 4
+        },
+        filter: {
+            type: 'Declaration',
+            name: 'box-sizing',
+        },
+        fn: function (declaration) {
+            declaration.cloneBefore().setVendor('webkit');
+        }
+    });
+};
+```
+
+Now, if your minimum version support for firefox is 29 or upper, the task for adding `-moz-` won't be executed. In the `-webkit-` task, it will executed if you need support for, at least, one of the browsers defined.
+
+There are the `forBrowsersUppertOrEqualTo` property, that defines the opposite: only will be executed if you don't need support for browsers lower than the defined values. It's used, for example, to remove vendor prefixes or some polyfills that are not necesary.
