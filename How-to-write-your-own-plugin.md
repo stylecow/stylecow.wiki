@@ -4,6 +4,7 @@ Creating a plugin for stylecow is very easy. A plugin is only a task or some tas
 // my-plugins/image-url.js
 
 module.exports = function (stylecow) {
+
     stylecow.addTask({
         fn: function (ast) {
             //search all image-url functions in the code
@@ -30,6 +31,7 @@ The previous plugin works fine in most cases, but instead search for all "image-
 
 ```js
 module.exports = function (stylecow) {
+
     stylecow.addTask({
         filter: {
             type: 'Function',
@@ -55,7 +57,7 @@ The tasks are executed recursively through all elements of the css. Each task ca
 
 Let's say, for example, we create two tasks. One search for all "brand-color" keyword and replace by "rgb(100, 150, 200)" (the rgba color value). Other task search for all functions named "no-red" and change the red value of rgb/rgba functions to 0.
 
-In css code, we want this:
+In other words, we want this css code:
 
 ```css
 .foo {
@@ -78,19 +80,6 @@ And here are the tasks:
 ```js
 module.exports = function (stylecow) {
     
-    // TASK: brand-color
-    stylecow.addTask({
-        filter: {
-            type: 'Keyword',
-            name: 'brand-color'
-        },
-        fn: function (keyword) {
-            var rgb = stylecow.parse('rgb(100, 150, 200)', 'Function');
-
-            keyword.replaceWith(rgb);
-        }
-    });
-
     // TASK: no-red
     stylecow.addTask({
         filter: {
@@ -108,8 +97,21 @@ module.exports = function (stylecow) {
             });
         }
     });
+
+    // TASK: brand-color
+    stylecow.addTask({
+        filter: {
+            type: 'Keyword',
+            name: 'brand-color'
+        },
+        fn: function (keyword) {
+            var rgb = stylecow.parse('rgb(100, 150, 200)', 'Function');
+
+            keyword.replaceWith(rgb);
+        }
+    });
 };
 ```
 
 
-As you can see, no conflicts occurred. When `no-red` function task is executed, the children of the functions are converted, so the `brand-color` is already replaced with the rgb value.
+As you can see, no conflicts occurred. No matter the order of the tasks. When `no-red` function task is executed, the children of the functions are converted, so the `brand-color` is already replaced with the rgb value.
