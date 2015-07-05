@@ -149,9 +149,9 @@ As you can see, no conflicts occurred. No matter the order of the tasks. When `n
 
 ## Define the browser support of the tasks.
 
-There are tasks that provides support of modern css to old browsers, for example, generating polyfills or adding vendor prefixes. It's a good idea to define the browsers and versions this task is executed to. This allows discard the task if the minimal browser requirements is upper.
+There are tasks that provides support of modern css to old browsers, for example, generating polyfills or adding vendor prefixes. It's a good idea to define the browsers and versions supported by these tasks. This allows discard the tasks if they are not necesary.
 
-Let's say, for example, the `box-sizing` property. According with [caniuse, it need vendor prefix](http://caniuse.com/#feat=css3-boxsizing) for firefox <29, chrome < 10, safari < 5.1, ios < 5.1 and android < 4. We can create two tasks, one for `-moz-` vendor prefix and other for `-webkit-` and each task has its own browser support:
+Let's say, for example, the `box-sizing` property. According to [caniuse, it need vendor prefix](http://caniuse.com/#feat=css3-boxsizing) for firefox<29, chrome<10, safari<5.1, ios<5.1 and android<4. We can create two tasks, one for `-moz-` vendor prefix and other for `-webkit-` and each task has its own browser support:
 
 ```js
 module.exports = function (stylecow) {
@@ -189,6 +189,6 @@ module.exports = function (stylecow) {
 };
 ```
 
-Now, if your minimum version support for firefox is 29 or upper, the task for adding `-moz-` won't be executed. In the `-webkit-` task, it will executed if you need support for, at least, one of the browsers defined.
+Now, if the minimum version support for firefox is 29 or upper, the task for adding `-moz-` prefix won't be executed. In the `-webkit-` task, it will executed if you need support for, at least, one of the browsers defined.
 
-There are the `forBrowsersUppertOrEqualTo` property, that defines the opposite: only will be executed if you don't need support for browsers lower than the defined values. It's used, for example, to remove vendor prefixes or some polyfills that are not necesary.
+There is the `forBrowsersUppertOrEqualTo` property, that defines the opposite: only will be executed if you don't need support for browsers lower than the defined values. It's used, for example, to remove vendor prefixes or some polyfills that are not necesary.
