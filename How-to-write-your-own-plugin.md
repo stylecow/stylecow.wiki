@@ -1,11 +1,11 @@
-Creating a plugin for stylecow is very easy. A plugin is only a task or some tasks that transform the ast code according to your needs using [the API](https://github.com/stylecow/stylecow-core/wiki/The-API). For example, let's create a plugin that searches for all functions called `image-url()` and replaces for `url()` fixing the paths of the images:
+Creating a plugin for stylecow is easy. A plugin is one of various tasks that transform the ast code according to your needs using [the API](https://github.com/stylecow/stylecow-core/wiki/The-API). For example, let's create a plugin that searches for all functions called `image-url()` and replaces for `url()` fixing the paths of the images:
 
 ```js
 // my-plugins/image-url.js
 
-module.exports = function (stylecow) {
+module.exports = function (tasks) {
 
-    stylecow.addTask({
+    tasks.addTask({
         fn: function (ast) {
             //search all image-url functions in the code
             ast.getAll({
@@ -59,12 +59,12 @@ And to execute it, you can add this module in your `stylecow.json` file:
 
 ## Tasks filtering elements:
 
-The previous plugin works fine in most cases, but instead search for all "image-url" functions globally, is better to assign a "filter" to this tasks, so the task will be executed individually for each "image-url" found:
+The previous plugin works fine in most cases, but instead search for all "image-url" functions at once, is better to assign a "filter" to this tasks, so the task will be executed individually for each "image-url" found:
 
 ```js
-module.exports = function (stylecow) {
+module.exports = function (tasks) {
 
-    stylecow.addTask({
+    tasks.addTask({
         filter: {
             type: 'Function',
             name: 'image-url'
@@ -81,11 +81,11 @@ module.exports = function (stylecow) {
 };
 ```
 
-The "filter" property is used to filter the elements of the css that execute this task. If it's not defined (as in the first example) it will be executed in the root element. But a good practice is to assign a filter to the tasks, to avoid conflicts with other tasks and for performance.
+The "filter" property is used to get the elements from the css tree that execute this task. If it's not defined (as in the first example) it will be executed in the root element. But a good practice is to assign a filter to the tasks, to avoid conflicts with other tasks and for performance.
 
 ## Combining tasks
 
-The tasks are executed recursively through all elements of the css. Each task can be executed before or after the children (by default is after). This means that, for example, if you have two tasks, one affects to functions and other to its arguments, the task affecting to functions will be executed when its arguments are converted (after its children).
+The tasks are executed recursively through all elements of the css. Each task can be executed before or after the element's children (by default is after). This means that, for example, if you have two tasks, one affects to a css function and other to its arguments, the task affecting to the arguments is executed before.
 
 Let's say, for example, we create two tasks. One search for all "brand-color" keyword and replace by "rgb(100, 150, 200)" (the rgba color value). Other task search for all functions named "no-red" and change the red value of rgb/rgba functions to 0.
 
@@ -110,10 +110,10 @@ converted to this:
 And here are the tasks:
 
 ```js
-module.exports = function (stylecow) {
+module.exports = function (tasks) {
     
     // TASK: no-red
-    stylecow.addTask({
+    tasks.addTask({
         filter: {
             type: 'Function',
             name: 'no-red',
@@ -131,7 +131,7 @@ module.exports = function (stylecow) {
     });
 
     // TASK: brand-color
-    stylecow.addTask({
+    tasks.addTask({
         filter: {
             type: 'Keyword',
             name: 'brand-color'
@@ -151,13 +151,13 @@ As you can see, no conflicts occurred. No matter the order of the tasks. When `n
 
 There are tasks that provides support of modern css to old browsers, for example, generating polyfills or adding vendor prefixes. It's a good idea to define the browsers and versions supported by these tasks. This allows discard the tasks if they are not necesary.
 
-Let's say, for example, the `box-sizing` property. According to [caniuse, it need vendor prefix](http://caniuse.com/#feat=css3-boxsizing) for firefox<29, chrome<10, safari<5.1, ios<5.1 and android<4. We can create two tasks, one for `-moz-` vendor prefix and other for `-webkit-` and each task has its own browser support:
+Let's say, for example, the `box-sizing` property. According to [caniuse, it needs a vendor prefix](http://caniuse.com/#feat=css3-boxsizing) for firefox<29, chrome<10, safari<5.1, ios<5.1 and android<4. We can create two tasks, one for `-moz-` vendor prefix and other for `-webkit-` and each task has its own browser support:
 
 ```js
-module.exports = function (stylecow) {
+module.exports = function (tasks) {
     
     // -moz- vendor prefix
-    stylecow.addTask({
+    tasks.addTask({
         forBrowsersLowerThan: {
             firefox: 29
         },
@@ -171,7 +171,7 @@ module.exports = function (stylecow) {
     });
 
     // -webkit- vendor prefix
-    stylecow.addTask({
+    tasks.addTask({
         forBrowsersLowerThan: {
             chrome: 10,
             safari: 5.1,
@@ -189,6 +189,6 @@ module.exports = function (stylecow) {
 };
 ```
 
-Now, if the minimum version support for firefox is 29 or upper, the task for adding `-moz-` prefix won't be executed. In the `-webkit-` task, it will executed if you need support for, at least, one of the browsers defined.
+Now, if the minimum version support for firefox is 29 or upper, the task for adding `-moz-` prefix won't be executed. The `-webkit-` task will executed if support is needed for, at least, one of the browsers defined.
 
 There is the `forBrowsersUppertOrEqualTo` property, that defines the opposite: only will be executed if you don't need support for browsers lower than the defined values. It's used, for example, to remove vendor prefixes or some polyfills that are not necesary.
