@@ -71,7 +71,7 @@ And the css result is:
 # Combine with other custom properties
 
 Of course, a custom property can apply another custom property:
-
+```css
 :root {
     --button: {
         display: inline-block;
