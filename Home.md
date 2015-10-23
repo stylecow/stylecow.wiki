@@ -1,4 +1,4 @@
-## Get starting:
+## Getting started:
 
 Stylecow uses a `stylecow.json` file to store its configuration. To create this file interactively, just execute:
 ```
