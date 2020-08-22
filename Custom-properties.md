@@ -47,7 +47,7 @@ You can use standard variables to customize the custom properties in each apply.
 }
 
 .button-blue {
-    --bgColor: red;
+    --bgColor: blue;
     @apply --button;
 }
 ```
